@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignalNest — Modern Messaging Web App</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <!-- Brand Header -->
+      <div class="sidebar-brand">
+        <div class="brand-identity">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </div>
+          <span class="brand-name">signalnest</span>
+        </div>
+        <div class="brand-actions">
+          <button class="icon-btn" id="newChatBtn" title="New chat" aria-label="Start new chat">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="settingsBtn" title="App settings" aria-label="Open settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Current User Profile Card -->
+      <div class="user-profile-card">
+        <div class="avatar avatar-user">
+          <span>MT</span>
+          <span class="status-dot online"></span>
+        </div>
+        <div class="user-meta">
+          <div class="user-name">Maya Thompson</div>
+          <div class="user-status">Available to connect</div>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-wrapper">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search conversations" autocomplete="off" />
+          <button type="button" class="clear-search-btn hidden" id="clearSearchBtn" title="Clear search" aria-label="Clear search">&times;</button>
+        </div>
+      </div>
+
+      <!-- Section Header -->
+      <div class="list-header">
+        <span>MESSAGES</span>
+        <span id="activeCountLabel">8 ACTIVE</span>
+      </div>
+
+      <!-- Conversations List -->
+      <div class="chat-list" id="chatList" role="list"></div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-area" id="chatArea">
+      <!-- Chat Header -->
+      <header class="chat-header" id="chatHeader">
+        <div class="chat-header-left">
+          <button class="icon-btn mobile-back-btn" id="mobileBackBtn" aria-label="Back to chats">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <div class="avatar" id="headerAvatar">
+            <span id="headerInitials">NE</span>
+            <span class="status-dot online" id="headerStatusDot"></span>
+          </div>
+          <div class="header-contact-info">
+            <div class="header-name-row">
+              <h2 id="headerName">Nora Ellis</h2>
+              <span class="muted-badge hidden" id="headerMutedBadge">Muted</span>
+            </div>
+            <p class="header-status-text" id="headerStatusText">Online now</p>
+          </div>
+        </div>
+
+        <div class="chat-header-right">
+          <button class="icon-btn" id="viewContactBtn" title="Contact details" aria-label="Contact details">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </button>
+
+          <div class="menu-wrapper">
+            <button class="icon-btn" id="chatMenuBtn" title="Chat settings" aria-label="Chat settings">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="5" r="1.5"/>
+                <circle cx="12" cy="12" r="1.5"/>
+                <circle cx="12" cy="19" r="1.5"/>
+              </svg>
+            </button>
+            <div class="dropdown-menu hidden" id="chatDropdownMenu">
+              <button type="button" class="dropdown-item" id="pinChatAction">
+                <span>📌</span> <span id="pinChatLabel">Pin conversation</span>
+              </button>
+              <button type="button" class="dropdown-item" id="clearChatAction">
+                <span>🧹</span> <span>Clear chat</span>
+              </button>
+              <button type="button" class="dropdown-item" id="muteChatAction">
+                <span>🔕</span> <span id="muteChatLabel">Mute notifications</span>
+              </button>
+              <button type="button" class="dropdown-item danger" id="deleteChatAction">
+                <span>🗑️</span> <span>Delete conversation</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Messages Feed -->
+      <section class="messages-container" id="messagesContainer">
+        <div class="date-pill" id="datePill">TODAY</div>
+        <div class="messages-feed" id="messagesFeed"></div>
+        <div class="typing-indicator hidden" id="typingIndicator">
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-label" id="typingLabel">Typing...</span>
+        </div>
+      </section>
+
+      <!-- Composer Bar -->
+      <footer class="composer-bar" id="composerBar">
+        <!-- Emoji Picker Popover -->
+        <div class="emoji-picker hidden" id="emojiPicker" role="dialog" aria-label="Emoji picker">
+          <div class="emoji-picker-header">Pick an emoji</div>
+          <div class="emoji-grid" id="emojiGrid"></div>
+        </div>
+
+        <button type="button" class="icon-btn composer-btn" id="emojiBtn" title="Insert emoji" aria-label="Open emoji picker">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+            <line x1="9" y1="9" x2="9.01" y2="9"/>
+            <line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn composer-btn" id="attachBtn" title="Attach mock file" aria-label="Attach mock file">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+          </svg>
+        </button>
+        <input type="file" id="mockFileInput" class="hidden" />
+
+        <input
+          type="text"
+          id="messageInput"
+          class="message-input"
+          placeholder="Write a message..."
+          autocomplete="off"
+        />
+
+        <button type="button" class="send-btn" id="sendBtn" title="Send message" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="22" y1="2" x2="11" y2="13"/>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+          </svg>
+        </button>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>SignalNest Settings</h3>
+          <p class="modal-subtitle">A calm space for the way you like to connect</p>
+        </div>
+        <button class="icon-btn" data-close-modal="settingsModal" aria-label="Close settings">&times;</button>
+      </div>
+      <div class="modal-section">
+        <div class="section-label">APPEARANCE</div>
+        <div class="settings-row">
+          <span id="themeModeLabel">Daylight mode</span>
+          <button type="button" class="pill-btn" id="toggleThemeBtn">Switch to midnight mode</button>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="section-label">STORAGE</div>
+        <p class="storage-note">Your conversations are saved on this device.</p>
+        <button type="button" class="danger-outline-btn" id="resetDemoBtn">🗑️ Reset demo conversations</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Details Modal -->
+  <div class="modal-backdrop hidden" id="contactModal">
+    <div class="modal-card center-card">
+      <button class="icon-btn modal-top-right" data-close-modal="contactModal" aria-label="Close contact details">&times;</button>
+      <div class="avatar avatar-lg" id="modalContactAvatar">
+        <span id="modalContactInitials">ER</span>
+        <span class="status-dot" id="modalContactDot"></span>
+      </div>
+      <h3 id="modalContactName">Elena Rossi</h3>
+      <p class="modal-subtitle" id="modalContactSub">Last seen Friday</p>
+      <div class="contact-info-box">
+        <div class="info-row">
+          <span class="section-label">STATUS</span>
+          <span id="modalContactStatus">Last seen Friday</span>
+        </div>
+        <div class="info-row">
+          <span class="section-label">SIGNALNEST NOTE</span>
+          <span>This is a private, device-only demo conversation.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Chat Modal -->
+  <div class="modal-backdrop hidden" id="newChatModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h3>Start a New Conversation</h3>
+          <p class="modal-subtitle">Select a person to open or start a chat</p>
+        </div>
+        <button class="icon-btn" data-close-modal="newChatModal" aria-label="Close new chat">&times;</button>
+      </div>
+      <div class="new-chat-list" id="newChatList"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="js/chats.js"></script>
+  <script src="js/messages.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
